@@ -1,0 +1,19 @@
+# https://www.youtube.com/watch?v=fH4gkIFZ6W8
+- ros_topic_name: "clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_topic_name: "clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# - ros_topic_name: "scan"
+#   ros_type_name: "sensor_msgs/msg/LaserScan"
+#   gz_topic_name: "scan"
+#   gz_type_name: "gz.msgs.LaserScan"
+#   direction: "GZ_TO_ROS"
+
+- ros_topic_name: "camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_topic_name: "camera/camera_info"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: "GZ_TO_ROS"
+
