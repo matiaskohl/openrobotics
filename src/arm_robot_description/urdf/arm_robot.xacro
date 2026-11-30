@@ -9,10 +9,18 @@
     <xacro:property name="radius1" value="0.3" /> <!--base_link radius-->
     <xacro:property name="radius2" value="0.1" /> <!--link_1 radius-->
     <xacro:property name="radius3" value="0.1" /> <!--link_2 radius-->
-    <xacro:property name="length1" value="0.2" /> <!--link_1 length-->
-    <xacro:property name="length2" value="1.0" /> <!--link_2 length-->
-    <xacro:property name="length3" value="0.75" /> <!--link_3 length-->
-    <xacro:property name="camera_size" value="0.1" /> <!--camera size-->
+    <xacro:property name="length1" value="0.2" /> <!--base_link length-->
+    <xacro:property name="length2" value="1.0" /> <!--link_1 length-->
+    <xacro:property name="length3" value="0.75" /> <!--link_2 length-->
+    <xacro:property name="camera_size" value="0.05" /> <!--radio de la camara-->
+
+    <!-- Eslabones nuevos: mass = masa (kg), radius = mitad del ancho (m), length = largo (m) -->
+    <xacro:property name="mass4" value="0.6" /> <!--link_3-->
+    <xacro:property name="radius4" value="0.08" /> <!--link_3-->
+    <xacro:property name="length4" value="0.5" /> <!--link_3-->
+    <xacro:property name="mass5" value="0.3" /> <!--link_4-->
+    <xacro:property name="radius5" value="0.06" /> <!--link_4-->
+    <xacro:property name="length5" value="0.3" /> <!--link_4-->
 
     <!-- Import gazebo elements-->
     <xacro:include filename="$(find arm_robot_description)/urdf/arm_robot.gazebo" />
@@ -30,7 +38,7 @@
             <material name="white">
                 <color rgba="1.0 1.0 1.0 1.0" />
             </material>
-        </visual>n for the joints seems fine, assuming your robot uses position control for its joints. Make sure 
+        </visual>
         <collision>
             <origin xyz="0 0 ${length1/2}" rpy="0 0 0" />
             <geometry>
@@ -99,6 +107,62 @@
         </inertial>
     </link>
 
+    <!-- link_3: antebrazo (verde) -->
+    <link name="link_3">
+        <!-- visual: lo que se ve. El origen sube la caja medio largo para que parta en la articulacion -->
+        <visual>
+            <origin xyz="0 0 ${length4/2}" rpy="0 0 0" />
+            <geometry>
+                <box size="${2*radius4} ${2*radius4} ${length4}" />
+            </geometry>
+            <material name="green">
+                <color rgba="0.0 0.7 0.0 1.0" />
+            </material>
+        </visual>
+        <!-- collision: la forma que Gazebo usa para los choques -->
+        <collision>
+            <origin xyz="0 0 ${length4/2}" rpy="0 0 0" />
+            <geometry>
+                <box size="${2*radius4} ${2*radius4} ${length4}" />
+            </geometry>
+        </collision>
+        <!-- inertial: masa e inercia de una caja, necesarias para la fisica -->
+        <inertial>
+            <origin xyz="0 0 ${length4/2}" rpy="0 0 0" />
+            <mass value="${mass4}" />
+            <inertia
+                ixx="${mass4 / 12.0 * (2*radius4*2*radius4 + length4*length4)}" ixy="0.0" ixz="0.0"
+                iyy="${mass4 / 12.0 * (length4*length4 + 2*radius4*2*radius4)}" iyz="0.0"
+                izz="${mass4 / 12.0 * (2*radius4*2*radius4 + 2*radius4*2*radius4)}" />
+        </inertial>
+    </link>
+
+    <!-- link_4: muneca (amarillo) -->
+    <link name="link_4">
+        <visual>
+            <origin xyz="0 0 ${length5/2}" rpy="0 0 0" />
+            <geometry>
+                <box size="${2*radius5} ${2*radius5} ${length5}" />
+            </geometry>
+            <material name="yellow">
+                <color rgba="1.0 0.8 0.0 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 ${length5/2}" rpy="0 0 0" />
+            <geometry>
+                <box size="${2*radius5} ${2*radius5} ${length5}" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 ${length5/2}" rpy="0 0 0" />
+            <mass value="${mass5}" />
+            <inertia
+                ixx="${mass5 / 12.0 * (2*radius5*2*radius5 + length5*length5)}" ixy="0.0" ixz="0.0"
+                iyy="${mass5 / 12.0 * (length5*length5 + 2*radius5*2*radius5)}" iyz="0.0"
+                izz="${mass5 / 12.0 * (2*radius5*2*radius5 + 2*radius5*2*radius5)}" />
+        </inertial>
+    </link>
 
     <link name="camera_link">
         <collision>
@@ -135,7 +199,8 @@
         <child link="link_1" />
         <axis xyz="0 0 1" />
         <origin xyz="0 0 ${length1}" rpy="0 0 0" />
-        <limit upper="${2*PI}" lower="${-2*PI}" effort="30" velocity="1.0" />
+        <!-- Limite: -180 a 180 grados -->
+        <limit upper="${PI}" lower="${-PI}" effort="30" velocity="1.0" />
         <!-- <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-2.0" soft_upper_limit="0.5" /> -->
     </joint>
 
@@ -144,14 +209,37 @@
         <child link="link_2" />
         <axis xyz="0 1 0" />
         <origin xyz="0 ${2*radius2} ${length2-radius2}" rpy="0 0 0" />
-        <limit upper="${2*PI}" lower="${-2*PI}" effort="30" velocity="1.0" />
+        <!-- Limite: -90 a 90 grados -->
+        <limit upper="${PI/2}" lower="${-PI/2}" effort="30" velocity="1.0" />
         <!-- <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-2.0" soft_upper_limit="0.5" /> -->
     </joint>
 
+    <!-- joint_3: codo. Une link_2 con link_3 y gira sobre el eje Y -->
+    <joint name="joint_3" type="revolute">
+        <parent link="link_2" />
+        <child link="link_3" />
+        <axis xyz="0 1 0" />
+        <!-- Posicion respecto de link_2: al costado (Y) y cerca de su punta (Z) -->
+        <origin xyz="0 ${-(radius3+radius4)} ${length3-radius3}" rpy="0 0 0" />
+        <!-- Limite: -115 a 115 grados -->
+        <limit upper="${115*PI/180}" lower="${-115*PI/180}" effort="30" velocity="1.0" />
+    </joint>
+
+    <!-- joint_4: muneca. Une link_3 con link_4 y gira sobre el eje Y -->
+    <joint name="joint_4" type="revolute">
+        <parent link="link_3" />
+        <child link="link_4" />
+        <axis xyz="0 1 0" />
+        <origin xyz="0 ${radius4+radius5} ${length4-radius4}" rpy="0 0 0" />
+        <!-- Limite: -90 a 90 grados -->
+        <limit upper="${PI/2}" lower="${-PI/2}" effort="30" velocity="1.0" />
+    </joint>
+
+    <!-- La camara ahora va fija en la punta de link_4 -->
     <joint name="camera_joint" type="fixed">
         <axis xyz="0 0 1" />
-        <origin xyz="0 0 ${length3}" rpy="0 -${PI/2} 0" />
-        <parent link="link_2" />
+        <origin xyz="0 0 ${length5}" rpy="0 -${PI/2} 0" />
+        <parent link="link_4" />
         <child link="camera_link" />
     </joint>
 

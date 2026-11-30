@@ -88,6 +88,16 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        link_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        link_4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         world:
           Alpha: 1
           Show Axes: false
@@ -115,6 +125,10 @@ Visualization Manager:
           Value: true
         link_2:
           Value: true
+        link_3:
+          Value: true
+        link_4:
+          Value: true
         world:
           Value: true
       Marker Scale: 1
@@ -127,8 +141,10 @@ Visualization Manager:
           base_link:
             link_1:
               link_2:
-                camera_link:
-                  {}
+                link_3:
+                  link_4:
+                    camera_link:
+                      {}
       Update Interval: 0
       Value: true
   Enabled: true

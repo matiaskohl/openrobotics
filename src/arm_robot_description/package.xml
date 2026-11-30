@@ -7,7 +7,7 @@
   <maintainer email="matias-kohl@todo.todo">matias-kohl</maintainer>
   <license>TODO: License declaration</license>
 
-  <depend>rcply</depend>
+  <depend>rclpy</depend>
   <depend>std_msgs</depend>
   <depend>geometry_msgs</depend>
 
