@@ -11,11 +11,11 @@ from launch_ros.actions import Node
 def generate_launch_description():
 
     # Nombre del paquete y ruta donde esta instalado
-    package_name = 'xarm6_sim'
+    package_name = 'arm_robot_description'
     package_path = get_package_share_directory(package_name)
 
     # Ruta del archivo XACRO del brazo
-    xacro_path = os.path.join(package_path, 'urdf', 'xarm6_robot.xacro')
+    xacro_path = os.path.join(package_path, 'urdf', 'arm_robot.xacro')
 
     # Crea el objeto que guarda todos los nodos a iniciar
     ld = LaunchDescription()
@@ -44,7 +44,7 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         name='rviz2',
-        arguments=['-d' + os.path.join(package_path, 'rviz', 'xarm6_config.rviz')],
+        arguments=['-d' + os.path.join(package_path, 'rviz', 'robot_description_config.rviz')],
     )
 
     # Agrega los nodos a la lista

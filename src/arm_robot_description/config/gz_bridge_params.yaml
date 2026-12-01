@@ -1,0 +1,8 @@
+# Puente entre Gazebo y ROS: que temas de Gazebo pasan a ROS (y al reves)
+
+# Reloj de la simulacion (Gazebo -> ROS)
+- ros_topic_name: "clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_topic_name: "clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS

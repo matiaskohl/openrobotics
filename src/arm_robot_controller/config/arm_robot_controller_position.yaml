@@ -1,0 +1,26 @@
+# Control por posicion para el brazo xArm 6 (6 articulaciones)
+
+# El controller_manager administra los controladores
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # veces por segundo (de simulacion)
+
+    # Publica en /joint_states donde esta cada articulacion
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Recibe los angulos deseados y mueve las articulaciones
+    arm_controller:
+      type: position_controllers/JointGroupPositionController
+
+# Configuracion de arm_controller
+arm_controller:
+  ros__parameters:
+    # El orden de esta lista es el orden de los 6 angulos del mensaje (en radianes)
+    joints:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
