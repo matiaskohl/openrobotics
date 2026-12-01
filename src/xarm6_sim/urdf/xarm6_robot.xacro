@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- Brazo UFACTORY xArm 6 para la evaluacion.
+     Usa el modelo oficial del paquete xarm_description (sin modificarlo). -->
+<robot name="xarm6" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Argumentos que se pueden cambiar desde el launch -->
+  <!-- load_gazebo: "true" agrega el plugin de ros2_control para Gazebo -->
+  <xacro:arg name="load_gazebo" default="false"/>
+  <!-- ros2_control_params: ruta del YAML con los controladores (se usa solo con Gazebo) -->
+  <xacro:arg name="ros2_control_params" default=""/>
+
+  <!-- Carga la definicion (macro) del brazo desde el paquete del fabricante -->
+  <xacro:include filename="$(find xarm_description)/urdf/xarm_device_macro.xacro"/>
+
+  <!-- Crea el brazo: dof=6 articulaciones, modelo "xarm".
+       GazeboSimSystem le dice a ros2_control que el brazo es simulado en Gazebo. -->
+  <xacro:xarm_device
+    dof="6"
+    robot_type="xarm"
+    ros2_control_plugin="gz_ros2_control/GazeboSimSystem"
+    load_gazebo_plugin="$(arg load_gazebo)"
+    ros2_control_params="$(arg ros2_control_params)"/>
+
+</robot>

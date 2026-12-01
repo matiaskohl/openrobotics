@@ -1,13 +1,18 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>funros</name>
+  <name>xarm6_sim</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Simulacion del brazo UFACTORY xArm 6 en Gazebo, RViz y ros2_control</description>
   <maintainer email="matias-kohl@todo.todo">matias-kohl</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
+  <exec_depend>xarm_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>xacro</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

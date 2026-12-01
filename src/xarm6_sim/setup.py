@@ -1,8 +1,8 @@
-from setuptools import find_packages, setup
 import os
 from glob import glob
+from setuptools import find_packages, setup
 
-package_name = 'funros'
+package_name = 'xarm6_sim'
 
 setup(
     name=package_name,
@@ -12,7 +12,10 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        # Copia estas carpetas a "install" al compilar, para que ROS las encuentre
         (os.path.join('share', package_name, 'launch'), glob('launch/*_launch.py')),
+        (os.path.join('share', package_name, 'urdf'), glob('urdf/*.xacro')),
+        (os.path.join('share', package_name, 'rviz'), glob('rviz/*.rviz')),
         (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
         (os.path.join('share', package_name, 'worlds'), glob('worlds/*.sdf')),
     ],
@@ -29,7 +32,6 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'hello = funros.hello_ros:main',
         ],
     },
 )
