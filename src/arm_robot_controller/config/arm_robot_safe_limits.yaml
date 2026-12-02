@@ -1,0 +1,15 @@
+# Rango SEGURO de cada articulacion del xArm 6 (en radianes), sobre el suelo.
+# Es mas pequeno que el limite del fabricante: dentro de este rango no se
+# encontraron choques del brazo consigo mismo ni con el suelo (calculo por muestreo).
+#
+# PROVISIONAL: en Gazebo, un salto grande de una sola vez
+# ([0, 0.2, -2.0, 0.4, 0.6, 0] -> [1.0, -1.4, -2.0, -0.4, -1.4, 3.14])
+# dejo joint2 trabada en -2.059. Falta probar el movimiento en pasos pequenos.
+#
+# IMPORTANTE: este archivo no bloquea nada por si solo. Lo usara el nodo de
+# teclado/joystick. "ros2 topic pub" no lo respeta.
+/**:
+  ros__parameters:
+    #              joint1  joint2  joint3  joint4  joint5  joint6
+    joint_lower: [  -3.14,   -1.4,   -2.0,   -0.4,   -1.4,  -3.14 ]
+    joint_upper: [   3.14,    0.2,    0.0,    0.4,    0.6,   3.14 ]

@@ -21,4 +21,10 @@
     load_gazebo_plugin="$(arg load_gazebo)"
     ros2_control_params="$(arg ros2_control_params)"/>
 
+  <!-- Colision completa: en Gazebo las piezas del brazo chocan entre si
+       en vez de atravesarse (se aplica a todo el modelo) -->
+  <gazebo>
+    <self_collide>true</self_collide>
+  </gazebo>
+
 </robot>
