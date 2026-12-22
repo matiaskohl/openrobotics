@@ -1,0 +1,55 @@
+# Control PID para el brazo xArm 6 (6 articulaciones)
+# El controlador compara el angulo deseado con el angulo real de cada articulacion
+# y calcula una VELOCIDAD para corregir la diferencia (command_interface: velocity).
+# El archivo de control por posicion (arm_robot_controller_position.yaml) se conserva como respaldo.
+
+# El controller_manager administra los controladores
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # veces por segundo (de simulacion)
+
+    # Publica en /joint_states donde esta cada articulacion
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Controlador PID: recibe los angulos deseados en /pid_controller/reference
+    pid_controller:
+      type: pid_controller/PidController
+
+# Configuracion del PID
+pid_controller:
+  ros__parameters:
+    # El orden de esta lista es el orden de los 6 angulos del mensaje (en radianes)
+    dof_names:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
+
+    # Lo que el controlador ORDENA al brazo: una velocidad (rad/s)
+    command_interface: velocity
+    # Lo que el controlador MIDE y compara con el angulo deseado: la posicion
+    reference_and_state_interfaces: ["position"]
+
+    # Ganancias de cada articulacion:
+    #   p: reaccion proporcional al error (cuanto mas grande, mas rapido llega)
+    #   i: corrige el error que queda acumulado con el tiempo (0 = apagado)
+    #   d: frena segun lo rapido que cambia el error (0 = apagado)
+    #   u_clamp_*: velocidad maxima que el PID puede ordenar (rad/s)
+    #   antiwindup_strategy: evita que el termino i crezca sin control
+    #
+    # Valores elegidos con pruebas en Gazebo (p=2 a 400, ver docs/curvas_pid):
+    #   p = 10: llega en ~0.3 s, sin sobreimpulso ni oscilacion, y con margen de
+    #           10 veces antes de que empiece a vibrar (con p >= 200 vibra en reposo).
+    #   i = 0 : en la simulacion no queda error final, asi que no hace falta;
+    #           con i = 2 solo agrego un pequeno sobreimpulso.
+    #   d = 0 : con d = 0.2 la respuesta se volvio mas lenta y aparecio una deriva minima.
+    gains:
+      joint1: {p: 10.0,i: 0.0, d: 0.0, u_clamp_max: 2.0, u_clamp_min: -2.0, antiwindup_strategy: "conditional_integration"}
+      joint2: {p: 10.0,i: 0.0, d: 0.0, u_clamp_max: 2.0, u_clamp_min: -2.0, antiwindup_strategy: "conditional_integration"}
+      joint3: {p: 10.0,i: 0.0, d: 0.0, u_clamp_max: 2.0, u_clamp_min: -2.0, antiwindup_strategy: "conditional_integration"}
+      joint4: {p: 10.0,i: 0.0, d: 0.0, u_clamp_max: 2.0, u_clamp_min: -2.0, antiwindup_strategy: "conditional_integration"}
+      joint5: {p: 10.0,i: 0.0, d: 0.0, u_clamp_max: 2.0, u_clamp_min: -2.0, antiwindup_strategy: "conditional_integration"}
+      joint6: {p: 10.0,i: 0.0, d: 0.0, u_clamp_max: 2.0, u_clamp_min: -2.0, antiwindup_strategy: "conditional_integration"}

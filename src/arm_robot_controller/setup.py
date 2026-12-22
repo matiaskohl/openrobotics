@@ -28,6 +28,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'teleop_arm = arm_robot_controller.teleop_arm:main',
         ],
     },
 )

@@ -21,7 +21,13 @@ def generate_launch_description():
     # Ruta del mundo, del XACRO del brazo y del YAML de los controladores
     world_path = os.path.join(package_path, 'worlds', 'simple_world.sdf')
     xacro_path = os.path.join(package_path, 'urdf', 'arm_robot.xacro')
-    controller_params = os.path.join(controller_path, 'config', 'arm_robot_controller_position.yaml')
+
+    # Tipo de control: 'pid' (PID sobre velocidad) o 'posicion' (control por posicion, respaldo)
+    controlador = 'pid'
+    archivos_yaml = {'pid': 'arm_robot_controller_pid.yaml',
+                     'posicion': 'arm_robot_controller_position.yaml'}
+    nombres_controlador = {'pid': 'pid_controller', 'posicion': 'arm_controller'}
+    controller_params = os.path.join(controller_path, 'config', archivos_yaml[controlador])
 
     # Crea el objeto que guarda todos los nodos a iniciar
     ld = LaunchDescription()
@@ -83,11 +89,12 @@ def generate_launch_description():
         ]
     )
 
-    # Carga y activa los dos controladores (espera solo a que Gazebo este listo)
+    # Carga y activa los dos controladores (espera solo a que Gazebo este listo):
+    # el que publica el estado de las articulaciones y el elegido en "controlador"
     controller_spawner_node = Node(
         package='controller_manager',
         executable='spawner',
-        arguments=['joint_state_broadcaster', 'arm_controller'],
+        arguments=['joint_state_broadcaster', nombres_controlador[controlador]],
         output='screen',
     )
 
