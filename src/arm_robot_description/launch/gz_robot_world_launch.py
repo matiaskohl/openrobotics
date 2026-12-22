@@ -23,8 +23,12 @@ def generate_launch_description():
     controller_path = get_package_share_directory('arm_robot_controller')
 
     # Ruta del mundo y del XACRO del brazo
-    world_path = os.path.join(package_path, 'worlds', 'simple_world.sdf')
+    world_path = os.path.join(package_path, 'worlds', 'office_world.sdf')
     xacro_path = os.path.join(package_path, 'urdf', 'arm_robot.xacro')
+
+    # Altura (m) a la que se coloca el brazo: sobre la mesa de office_world.sdf.
+    # Con un mundo sin mesa (simple_world.sdf) debe ser '0.0'
+    altura_brazo = '0.75'
 
     # Tipo de control, se elige al lanzar. "choices" rechaza cualquier otro valor
     controlador_arg = DeclareLaunchArgument(
@@ -91,7 +95,7 @@ def generate_launch_description():
                     '-topic', 'robot_description',
                     '-x', '0.0',
                     '-y', '0.0',
-                    '-z', '0.0',
+                    '-z', altura_brazo,
                 ],
             )
         ]
