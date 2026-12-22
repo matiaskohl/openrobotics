@@ -1,5 +1,6 @@
-import os
 from glob import glob
+import os
+
 from setuptools import find_packages, setup
 
 package_name = 'arm_robot_controller'
@@ -19,7 +20,7 @@ setup(
     zip_safe=True,
     maintainer='matias-kohl',
     maintainer_email='matias-kohl@todo.todo',
-    description='TODO: Package description',
+    description='Controladores (PID y posicion) y teclado del xArm 6',
     license='TODO: License declaration',
     extras_require={
         'test': [

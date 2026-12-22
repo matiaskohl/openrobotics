@@ -1,5 +1,6 @@
-import os
 from glob import glob
+import os
+
 from setuptools import find_packages, setup
 
 package_name = 'arm_robot_description'
@@ -23,7 +24,7 @@ setup(
     zip_safe=True,
     maintainer='matias-kohl',
     maintainer_email='matias-kohl@todo.todo',
-    description='TODO: Package description',
+    description='Simulacion del brazo UFACTORY xArm 6 en Gazebo, RViz y ros2_control',
     license='TODO: License declaration',
     extras_require={
         'test': [
